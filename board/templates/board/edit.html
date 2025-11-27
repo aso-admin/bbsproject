@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>投稿を編集</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        form { margin-top: 1em; }
+    </style>
+</head>
+<body>
+    <h1>投稿を編集</h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        名前: <input type="text" name="name" value="{{ post.name }}" required><br>
+        内容:<br>
+        <textarea name="content" rows="3" cols="40" required>{{ post.content }}</textarea><br>
+        <button type="submit">保存</button>
+        <a href="{% url 'index' %}">キャンセル</a>
+    </form>
+</body>
+</html>
+
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>投稿を編集</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        form { margin-top: 1em; }
+    </style>
+</head>
+<body>
+    <h1>投稿を編集</h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        名前: <input type="text" name="name" value="{{ post.name }}" required><br>
+        内容:<br>
+        <textarea name="content" rows="3" cols="40" required>{{ post.content }}</textarea><br>
+        <button type="submit">保存</button>
+        <a href="{% url 'index' %}">キャンセル</a>
+    </form>
+</body>
+</html>

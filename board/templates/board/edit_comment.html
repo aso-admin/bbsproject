@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>コメント編集</title>
+</head>
+<body>
+    <h1>コメント編集</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">保存する</button>
+    </form>
+    <p><a href="{% url 'detail' comment.post.id %}">投稿詳細に戻る</a></p>
+</body>
+</html>

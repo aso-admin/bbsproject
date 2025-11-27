@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <!-- 投稿内容 -->
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+    <p>投稿日: {{ post.created_at }} | 投稿者: {{ post.author.username }}</p>
+
+    <!-- コメント一覧 -->
+    <h2>コメント</h2>
+    {% if comments %}
+        <ul>
+        {% for comment in comments %}
+            <li>
+                {{ comment.content }} - {{ comment.created_at }} ({{ comment.author.username }})
+                {% if user.is_authenticated and comment.author == user %}
+                    <a href="{% url 'edit_comment' comment.id %}">編集</a>
+                    <a href="{% url 'delete_comment' comment.id %}">削除</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>まだコメントはありません。</p>
+    {% endif %}
+
+    <!-- コメント投稿フォーム -->
+    {% if user.is_authenticated %}
+        <h3>コメント投稿</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit" name="comment_submit">コメントする</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">ログイン</a>するとコメントできます。</p>
+    {% endif %}
+
+    <!-- 投稿一覧へ戻る -->
+    <p><a href="{% url 'index' %}">投稿一覧に戻る</a></p>
+</body>
+</html>
